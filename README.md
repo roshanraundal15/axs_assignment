@@ -7,7 +7,7 @@ The project also includes an optional document-retrieval fallback. When the data
 ## What It Includes
 
 - FastAPI web application with `POST /ask` and `GET /health`
-- Four modular agents: Schema, SQL Generator, Retriever, and Synthesizer
+- Four main agents (Schema, SQL Generator, Retriever and Synthesizer) plus a document fallback agent
 - PostgreSQL database with four related tables
 - Deterministic synthetic data generator
 - LLM support through Groq or an OpenAI-compatible provider
@@ -117,7 +117,7 @@ The database is PostgreSQL, using the name `axs_rag` by default. The schema cont
 - `projects`: approximately 120 records
 - `sales`: approximately 800 records
 
-Every table meets the assignment target of 100 to 1,000 synthetic rows after seeding. Relationships are defined through customer, employee, project, and manager foreign keys.
+Relationships are defined through customer, employee, project, and manager foreign keys.
 
 ## Prerequisites
 
@@ -128,12 +128,11 @@ Every table meets the assignment target of 100 to 1,000 synthetic rows after see
 
 ## Windows Setup
 
-### 1. Open the project
-
-In VS Code, open a terminal and run:
+### 1. Get the project
 
 ```cmd
-cd /d C:\Users\Roshan\axs-multi-agent-rag
+git clone https://github.com/roshanraundal15/axs_assignment.git
+cd axs_assignment
 ```
 
 ### 2. Confirm PostgreSQL is installed
@@ -384,7 +383,7 @@ If your environment does not expose the same Python interpreter used by VS Code,
 ## Project Structure
 
 ```text
-multi-agent-rag/
+axs_assignment/
 ├── app/
 │   ├── main.py                  # FastAPI routes and request validation
 │   ├── agents/
@@ -400,6 +399,8 @@ multi-agent-rag/
 ├── data/docs/                  # Internal notes used by fallback RAG
 ├── scripts/init_db.sql         # Tables and indexes
 ├── scripts/seed_data.py        # Synthetic data generation
+├── scripts/deploy_db.py        # Database setup used on Render
+├── render.yaml                 # Render deployment settings
 ├── tests/test_assignment.py    # Focused tests
 ├── requirements.txt
 ├── .env.example
@@ -414,6 +415,6 @@ multi-agent-rag/
 - The bundled server is intended for local development and demonstration. Add authentication, production logging, HTTPS, and a production ASGI process before public deployment.
 - The current frontend calls `/ask` on the same origin. If the frontend is hosted separately, configure FastAPI CORS and update the frontend request configuration accordingly.
 
-## License
+## About
 
-This repository is a demonstration project created for an AI engineering internship assignment.
+A demonstration project, built as an AI engineering internship assignment.
